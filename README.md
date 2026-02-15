@@ -113,7 +113,7 @@ The website is fully responsive and optimized for:
 ### 1. Hero Section
 - Animated text rotation
 - Call-to-action buttons
-- Statistics display
+- Statistics d  isplay
 - Floating elements
 
 ### 2. Services Section
