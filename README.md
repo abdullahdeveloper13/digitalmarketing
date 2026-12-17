@@ -212,6 +212,14 @@ For support or questions, please contact:
 - Email: hello@digitalcraft.com
 - Website: https://digitalcraft.com
 
+### Contact form setup
+
+The contact form sends messages through EmailJS. Copy `.env.example` to `.env` and set
+`VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY`
+to the values from your EmailJS account. The template should use `user_name`,
+`user_email`, and `message` as its template variables. Restart the Vite dev server
+after changing `.env`, and set the same variables in your deployment environment.
+
 ---
 
 **Built with ❤️ using React, Vite, and Tailwind CSS**

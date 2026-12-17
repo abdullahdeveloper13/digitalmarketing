@@ -1,29 +1,40 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "emailjs-com";
 
 const Contact = () => {
   const form = useRef();
+  const [status, setStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
-    // TODO: Replace the following with your EmailJS credentials
-    // service_id, template_id, and user_id (public key)
-    emailjs
-      .sendForm(
-        "YOUR_SERVICE_ID", // e.g., 'service_xxx'
-        "YOUR_TEMPLATE_ID", // e.g., 'template_xxx'
+    const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } =
+      import.meta.env;
+
+    if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+      setStatus("Contact form is not configured. Add the EmailJS settings to your .env file.");
+      return;
+    }
+
+    setIsSending(true);
+    setStatus("");
+    try {
+      await emailjs.sendForm(
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
         form.current,
-        "YOUR_USER_ID" // e.g., 'user_xxx' or 'public_xxx'
-      )
-      .then(
-        (result) => {
-          alert("Message sent successfully!");
-          form.current.reset();
-        },
-        (error) => {
-          alert("Failed to send message. Please try again.");
-        }
+        VITE_EMAILJS_PUBLIC_KEY
       );
+      setStatus("Message sent successfully!");
+      form.current.reset();
+    } catch (error) {
+      console.error("EmailJS contact form submission failed:", error);
+      setStatus(
+        `Failed to send message. ${error?.text || error?.message || "Please try again."}`
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -53,18 +64,17 @@ const Contact = () => {
         />
         <button
           type="submit"
+          disabled={isSending}
           className="w-full py-3 rounded-lg bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold hover:opacity-90 transition-all"
         >
-          Send Message
+          {isSending ? "Sending..." : "Send Message"}
         </button>
+        {status && (
+          <p role="status" aria-live="polite" className="text-center text-white">
+            {status}
+          </p>
+        )}
       </form>
-      {/*
-        To enable email sending:
-        1. Sign up at https://www.emailjs.com/
-        2. Add your Gmail as a service and create a template.
-        3. Replace YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, and YOUR_USER_ID above with your actual EmailJS credentials.
-        4. Install emailjs-com with: npm install emailjs-com
-      */}
     </section>
   );
 };
