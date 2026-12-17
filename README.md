@@ -218,7 +218,11 @@ The contact form sends messages through EmailJS. Copy `.env.example` to `.env` a
 `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY`
 to the values from your EmailJS account. The template should use `user_name`,
 `user_email`, and `message` as its template variables. Restart the Vite dev server
-after changing `.env`, and set the same variables in your deployment environment.
+after changing `.env`. On Vercel, add those exact variable names under **Project
+Settings → Environment Variables**, enable them for the deployment environment
+(usually Production), then create a new deployment. Verify the service ID, template
+ID, and public key against EmailJS; Vite embeds `VITE_` variables into the client
+bundle, so only use EmailJS's public key here, never a private API key.
 
 ---
 

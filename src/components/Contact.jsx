@@ -8,10 +8,11 @@ const Contact = () => {
 
   const sendEmail = async (e) => {
     e.preventDefault();
-    const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } =
-      import.meta.env;
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
 
-    if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+    if (!serviceId || !templateId || !publicKey) {
       setStatus("Contact form is not configured. Add the EmailJS settings to your .env file.");
       return;
     }
@@ -20,10 +21,10 @@ const Contact = () => {
     setStatus("");
     try {
       await emailjs.sendForm(
-        VITE_EMAILJS_SERVICE_ID,
-        VITE_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         form.current,
-        VITE_EMAILJS_PUBLIC_KEY
+        publicKey
       );
       setStatus("Message sent successfully!");
       form.current.reset();
